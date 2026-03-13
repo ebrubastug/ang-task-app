@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { DUMMY_USERS } from '../dummy-users';
 import { UserType } from './user.model';
+import { Card } from "../shared/card/card";
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 
@@ -19,11 +20,12 @@ const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
   standalone: true,
   templateUrl: './user.html',
   styleUrl: './user.scss',
+  imports: [Card],
 })
 export class User {
-  @Input({ required: true }) user!: UserType;
-
-  @Output() selectUser = new EventEmitter<string>();
+@Input({ required: true }) user!: UserType;
+@Input({ required: true })  selected!: boolean;
+@Output() selectUser = new EventEmitter<string>();
 
   imagePath = computed(() => 'assets/user/' + this.user.avatar);
 

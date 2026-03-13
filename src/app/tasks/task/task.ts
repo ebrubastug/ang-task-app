@@ -1,18 +1,12 @@
-import { Component, Input } from '@angular/core';
-
-
-interface TaskType {
-  id: string;
-  userId: string;
-  title: string;
-  summary: string;
-  dueDate: string;
-}
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TaskType } from './task.model';
+import { Card } from "../../shared/card/card";
+import { DatePipe } from '@angular/common';
 
 @Component({
   standalone: true,
   selector: 'app-task',
-  imports: [],
+  imports: [Card, DatePipe],
   templateUrl: './task.html',
   styleUrl: './task.scss',
 })
@@ -21,4 +15,9 @@ interface TaskType {
 
 export class Task {
 @Input({ required: true }) task!: TaskType;
+@Output() completeTask = new EventEmitter<string>();
+
+onCompleteTask() {
+  this.completeTask.emit(this.task.id);
+}
 }
